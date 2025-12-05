@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil - ShopLine</title>
+<link rel="stylesheet" href="style.css">
+<link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;900&family=Playfair+Display:wght@700;900&display=swap"
+    rel="stylesheet">
+<style>
+/* الحل: أضف هذه الأسطر فقط */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: flex-start;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: row; /* ← غير إلى row */
+    justify-content: center; /* ← أضف هذا */
+    align-items: center; /* ← أضف هذا */
+    padding: 0 20px;
+    gap: 80px; /* ← زيد من 50 إلى 80 */
+}
+
+/* Section الترحيب */
+.welcome-section {
+    text-align: left; /* ← غير من center إلى left */
+    max-width: 500px; /* ← خفض العرض */
+    flex: 1;
+    margin-right: 20px; /* ← أضف هذا فقط */
+}
+
+.welcome-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.welcome-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.welcome-highlight {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* أنماط الـ Slider الأساسية تبقى كما هي */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+}
+
+.slider-3d-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  perspective: 1200px;
+  flex: 1;
+  max-width: 400px;
+  margin-left: 20px; /* ← أضف هذا فقط */
+}
+
+.slider-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s ease-in-out;
+}
+
+.slider-3d-slide {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  top: 15%;
+  left: 15%;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.slider-3d-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Position slides in circle */
+.slider-3d-slide:nth-child(1) { transform: rotateY(0deg) translateZ(250px); }
+.slider-3d-slide:nth-child(2) { transform: rotateY(72deg) translateZ(250px); }
+.slider-3d-slide:nth-child(3) { transform: rotateY(144deg) translateZ(250px); }
+.slider-3d-slide:nth-child(4) { transform: rotateY(216deg) translateZ(250px); }
+.slider-3d-slide:nth-child(5) { transform: rotateY(288deg) translateZ(250px); }
+
+.slider-3d-controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.slider-3d-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+}
+
+.slider-3d-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.slider-3d-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.slider-3d-dot.active {
+  background-color: white;
+  transform: scale(1.3);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    main {
+        flex-direction: column;
+        gap: 40px; /* ← زيد هذا أيضاً */
+        padding: 20px;
+    }
+    
+    .welcome-section {
+        text-align: center;
+        max-width: 100%;
+        margin-right: 0; /* ← أزل هذا على الهاتف */
+        margin-bottom: 20px; /* ← أضف هذا على الهاتف */
+    }
+    
+    .slider-3d-container {
+        width: 350px;
+        height: 350px;
+        margin-left: 0; /* ← أزل هذا على الهاتف */
+        margin-top: 20px; /* ← أضف هذا على الهاتف */
+    }
+    
+    .slider-3d-slide:nth-child(1) { transform: rotateY(0deg) translateZ(220px); }
+    .slider-3d-slide:nth-child(2) { transform: rotateY(72deg) translateZ(220px); }
+    .slider-3d-slide:nth-child(3) { transform: rotateY(144deg) translateZ(220px); }
+    .slider-3d-slide:nth-child(4) { transform: rotateY(216deg) translateZ(220px); }
+    .slider-3d-slide:nth-child(5) { transform: rotateY(288deg) translateZ(220px); }
+}
+
+@media (max-width: 600px) {
+    main {
+        gap: 30px;
+    }
+    
+    .slider-3d-container {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .slider-3d-slide:nth-child(1) { transform: rotateY(0deg) translateZ(180px); }
+    .slider-3d-slide:nth-child(2) { transform: rotateY(72deg) translateZ(180px); }
+    .slider-3d-slide:nth-child(3) { transform: rotateY(144deg) translateZ(180px); }
+    .slider-3d-slide:nth-child(4) { transform: rotateY(216deg) translateZ(180px); }
+    .slider-3d-slide:nth-child(5) { transform: rotateY(288deg) translateZ(180px); }
+    
+    .welcome-title {
+        font-size: 2rem;
+    }
+    
+    .welcome-subtitle {
+        font-size: 1rem;
+    }
+}
+</style>
+</head>
+
+<body>
+   <header>
+    <div class="logo">
+        <img src="logo_xsmall.png" alt="logo">
+        <h2>ShopLine</h2>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="services-promotions.html">Services & Promotions</a></li>
+            <li><a href="apropos.html">A Propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="avis.html">Avis</a></li>
+            <li><a href="panier.html" id="cart-link"><i class="fas fa-shopping-cart"></i> Panier (<span id="cart-count">0</span>)</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <section class="welcome-section">
+        <h1 class="welcome-title">Bienvenue chez ShopLine</h1>
+        <p class="welcome-subtitle">
+            Découvrez notre <span class="welcome-highlight">collection exclusive 2025</span> de vêtements pour homme. 
+            Style, élégance et confort se rencontrent pour vous offrir une expérience shopping unique. 
+            Parcourez nos créations et trouvez la pièce parfaite pour chaque occasion.
+        </p>
+    </section>
+    <section>
+        <div class="slider-3d-container">
+            <div class="slider-3d" id="slider3d">
+                <div class="slider-3d-slide"><img src="Mode Homme Hiver.jpg" alt="1"></div>
+                <div class="slider-3d-slide"><img src="Capture11.PNG" alt="2"></div>
+                <div class="slider-3d-slide"><img src="Capture3.PNG" alt="3"></div>
+                <div class="slider-3d-slide"><img src="Capture4.PNG" alt="4"></div>
+                <div class="slider-3d-slide"><img src="Capture8.PNG" alt="5"></div>
+            </div>
+
+            <div class="slider-3d-controls">
+                <button class="slider-3d-btn prev-btn">&#10094;</button>
+                <button class="slider-3d-btn next-btn">&#10095;</button>
+            </div>
+
+            <div class="slider-3d-dots">
+                <div class="slider-3d-dot active" data-index="0"></div>
+                <div class="slider-3d-dot" data-index="1"></div>
+                <div class="slider-3d-dot" data-index="2"></div>
+                <div class="slider-3d-dot" data-index="3"></div>
+                <div class="slider-3d-dot" data-index="4"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+const slider = document.getElementById('slider3d');
+const dots = document.querySelectorAll('.slider-3d-dot');
+const prevBtn = document.querySelector('.prev-btn');
+const nextBtn = document.querySelector('.next-btn');
+
+let totalSlides = 5;
+let angle = 0; // cumulative angle
+let autoPlayInterval;
+
+// Update slider position and dots
+function updateSlider() {
+  slider.style.transform = `rotateY(${angle}deg)`;
+  const activeIndex = ((Math.round(-angle/72) % totalSlides) + totalSlides) % totalSlides;
+  dots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIndex));
+}
+
+// Next slide
+function showNextSlide() {
+  angle -= 72; // rotate next
+  updateSlider();
+}
+
+// Previous slide
+function showPrevSlide() {
+  angle += 72;
+  updateSlider();
+}
+
+// Go to specific slide
+function goToSlide(index) {
+  angle = -72 * index;
+  updateSlider();
+}
+
+// Event listeners
+nextBtn.addEventListener('click', showNextSlide);
+prevBtn.addEventListener('click', showPrevSlide);
+dots.forEach(dot => {
+  dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.index)));
+});
+
+// Auto-play
+function startAutoPlay() {
+  autoPlayInterval = setInterval(showNextSlide, 3000);
+}
+startAutoPlay();
+// js/shopline-cart.js - Système de panier pour toutes les pages
+
+class ShopLineCart {
+    constructor() {
+        this.loadCart();
+        this.init();
+    }
+
+    // Charger le panier depuis localStorage
+    loadCart() {
+        const savedCart = localStorage.getItem('shopline_cart');
+        this.cart = savedCart ? JSON.parse(savedCart) : [];
+    }
+
+    // Initialiser
+    init() {
+        // Mettre à jour le compteur immédiatement
+        this.updateCartCount();
+        
+        // Écouter les changements depuis d'autres onglets/fenêtres
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'shopline_cart') {
+                this.loadCart();
+                this.updateCartCount();
+            }
+        });
+    }
+
+    // Mettre à jour le compteur sur toutes les pages
+    updateCartCount() {
+        const totalItems = this.cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        // Mettre à jour tous les éléments avec l'ID cart-count
+        const cartCountElements = document.querySelectorAll('#cart-count');
+        cartCountElements.forEach(element => {
+            element.textContent = totalItems;
+        });
+        
+        // Mettre à jour aussi les éléments avec la classe cart-count
+        const cartCountClassElements = document.querySelectorAll('.cart-count');
+        cartCountClassElements.forEach(element => {
+            element.textContent = totalItems;
+        });
+        
+        return totalItems;
+    }
+
+    // Ajouter un produit au panier
+    addToCart(productId, productName, price, image) {
+        const existingItem = this.cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            this.cart.push({
+                id: productId,
+                name: productName,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+        }
+        
+        this.saveCart();
+        this.updateCartCount();
+        
+        // Afficher une notification
+        this.showNotification(`${productName} ajouté au panier !`);
+        
+        return this.cart;
+    }
+
+    // Enlever un produit
+    removeFromCart(productId) {
+        this.cart = this.cart.filter(item => item.id !== productId);
+        this.saveCart();
+        this.updateCartCount();
+        return this.cart;
+    }
+
+    // Mettre à jour la quantité
+    updateQuantity(productId, newQuantity) {
+        const item = this.cart.find(item => item.id === productId);
+        if (item) {
+            item.quantity = newQuantity;
+            if (item.quantity <= 0) {
+                this.removeFromCart(productId);
+            } else {
+                this.saveCart();
+                this.updateCartCount();
+            }
+        }
+        return this.cart;
+    }
+
+    // Vider le panier
+    clearCart() {
+        this.cart = [];
+        this.saveCart();
+        this.updateCartCount();
+        return this.cart;
+    }
+
+    // Obtenir le total
+    getTotal() {
+        return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    }
+
+    // Obtenir le nombre d'articles
+    getItemCount() {
+        return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    // Sauvegarder dans localStorage
+    saveCart() {
+        localStorage.setItem('shopline_cart', JSON.stringify(this.cart));
+        
+        // Déclencher un événement personnalisé pour la synchronisation
+        window.dispatchEvent(new CustomEvent('cartUpdated', {
+            detail: { cart: this.cart }
+        }));
+    }
+
+    // Afficher une notification
+    showNotification(message) {
+        // Supprimer les notifications existantes
+        const oldNotifications = document.querySelectorAll('.cart-notification');
+        oldNotifications.forEach(notification => notification.remove());
+        
+        // Créer une nouvelle notification
+        const notification = document.createElement('div');
+        notification.className = 'cart-notification';
+        notification.innerHTML = `
+            <div style="position: fixed; top: 100px; right: 20px; background: #2ecc71; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 10000; animation: slideIn 0.3s ease;">
+                <i class="fas fa-check-circle"></i> ${message}
+                <br><a href="panier.html" style="color: white; text-decoration: underline; font-size: 0.9em; margin-top: 5px; display: inline-block;">Voir le panier</a>
+            </div>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Ajouter les styles d'animation s'ils n'existent pas
+        if (!document.querySelector('#notification-styles')) {
+            const style = document.createElement('style');
+            style.id = 'notification-styles';
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Supprimer la notification après 3 secondes
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+}
+
+// Créer une instance globale
+window.shoplineCart = new ShopLineCart();
+
+// Initialiser au chargement de chaque page
+document.addEventListener('DOMContentLoaded', () => {
+    window.shoplineCart.updateCartCount();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Produit - ShopLine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+    <header>
+    <div class="logo">
+        <img src="logo_xsmall.png" alt="logo">
+        <h2>ShopLine</h2>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="services-promotions.html">Services & Produits</a></li>
+            <li><a href="apropos.html">A Propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="avis.html">Avis</a></li>
+            <li><a href="panier.html" id="cart-link"><i class="fas fa-shopping-cart"></i> Panier (<span id="cart-count">0</span>)</a></li>
+        </ul>
+    </nav>
+</header>
+<body>
+  
+    <nav id="nav"></nav>
+    <div class="container">
+        <a href="produit.html" class="back">← Retour aux produits</a>
+        <div class="product-detail" id="jean-slim">
+            <div class="gallery">
+                <img src="https://images.unsplash.com/photo-1542272604-787c3c77d35e?q=80" alt="Jean Slim Brut Selvedge">
+                <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?q=80" alt="Détail jean">
+            </div>
+            <div class="info">
+                <h1>Jean Slim Brut Selvedge</h1>
+                <div class="price">99€ <span class="old-price">129€</span></div>
+                <p class="description">
+                    Notre jean iconique en denim japonais selvedge 14 oz. Coupe slim légèrement fuselée, 
+                    braguette boutonnée, finitions rouge signature. Une pièce brute qui se patine magnifiquement 
+                    avec le temps. Confectionné dans un atelier familial au Portugal.
+                </p>
+                <ul>
+                    <li>100% coton selvedge japonais</li>
+                    <li>Coupe slim moderne</li>
+                    <li>Brut non lavé (raw denim)</li>
+                    <li>Made in Portugal</li>
+                </ul>
+                <label>Taille</label>
+                <select>
+                    <option>28</option>
+                    <option>29</option>
+                    <option>30</option>
+                    <option>31</option>
+                    <option>32</option>
+                    <option>33</option>
+                    <option>34</option>
+                    <option>36</option>
+                </select>
+                <button>Ajouter au panier</button>
+                <p>Livraison gratuite dès 100€ • Retours gratuits sous 30 jours</p>
+            </div>
+        </div>
+    </div>
+    <footer id="footer"></footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

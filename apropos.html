@@ -1,0 +1,246 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos - ShopLine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+    
+<body>
+    <header>
+    <div class="logo">
+        <img src="logo_xsmall.png" alt="logo">
+        <h2>ShopLine</h2>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="services-promotions.html">Services & Promotions</a></li>
+            <li><a href="apropos.html">À Propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="avis.html">Avis</a></li>
+            <li><a href="panier.html" id="cart-link"><i class="fas fa-shopping-cart"></i> Panier (<span id="cart-count">0</span>)</a></li>
+        </ul>
+    </nav>
+</header>
+    <section class="hero">
+        <div class="container">
+            <h1>À propos de ShopLine</h1>
+            <p>Style masculin moderne. Authentique. Sans compromis.</p>
+        </div>
+    </section>
+    <section>
+        <div class="container about-text">
+            <p>Chez <strong>ShopLine</strong>, nous croyons que chaque homme mérite de s’habiller avec style et confiance, quel que soit son quotidien, son morphotype ou son budget.</p>
+            <p>Fondée le 11/11/2025 , ShopLine est née d’un constat simple : il manquait une marque qui propose des vêtements et accessoires masculins modernes, bien coupés, à des prix justes, tout en restant fidèle à des valeurs éthiques et responsables.</p>
+        </div>
+    </section>
+    <section class="values">
+        <div class="container">
+            <h2>Ce qui nous anime</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Des collections pensées pour aujourd’hui</h3>
+                    <p>Chaque pièce est dessinée à Paris avec une obsession du détail : coupes impeccables, matières durables et style intemporel.</p>
+                </div>
+                <div class="card">
+                    <h3>Une mode plus responsable</h3>
+                    <p>Ateliers certifiés, matières recyclées ou biologiques dès que possible, et une empreinte carbone maîtrisée à chaque étape.</p>
+                </div>
+                <div class="card">
+                    <h3>Des prix justes et transparents</h3>
+                    <p>Pas de fausses promotions : un prix honnête toute l’année, parce que la qualité ne doit pas être un luxe.</p>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="container about-text">
+            <p>Rejoignez le mouvement.<br>Avec style et conviction.<br>L’équipe ShopLine</p>
+        </div>
+    </section>
+    <footer id="footer"><p>&copy; 2025 ShopLine Homme</p></footer>
+    <script>
+        // js/shopline-cart.js - Système de panier pour toutes les pages
+
+class ShopLineCart {
+    constructor() {
+        this.loadCart();
+        this.init();
+    }
+
+    // Charger le panier depuis localStorage
+    loadCart() {
+        const savedCart = localStorage.getItem('shopline_cart');
+        this.cart = savedCart ? JSON.parse(savedCart) : [];
+    }
+
+    // Initialiser
+    init() {
+        // Mettre à jour le compteur immédiatement
+        this.updateCartCount();
+        
+        // Écouter les changements depuis d'autres onglets/fenêtres
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'shopline_cart') {
+                this.loadCart();
+                this.updateCartCount();
+            }
+        });
+    }
+
+    // Mettre à jour le compteur sur toutes les pages
+    updateCartCount() {
+        const totalItems = this.cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        // Mettre à jour tous les éléments avec l'ID cart-count
+        const cartCountElements = document.querySelectorAll('#cart-count');
+        cartCountElements.forEach(element => {
+            element.textContent = totalItems;
+        });
+        
+        // Mettre à jour aussi les éléments avec la classe cart-count
+        const cartCountClassElements = document.querySelectorAll('.cart-count');
+        cartCountClassElements.forEach(element => {
+            element.textContent = totalItems;
+        });
+        
+        return totalItems;
+    }
+
+    // Ajouter un produit au panier
+    addToCart(productId, productName, price, image) {
+        const existingItem = this.cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            this.cart.push({
+                id: productId,
+                name: productName,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+        }
+        
+        this.saveCart();
+        this.updateCartCount();
+        
+        // Afficher une notification
+        this.showNotification(`${productName} ajouté au panier !`);
+        
+        return this.cart;
+    }
+
+    // Enlever un produit
+    removeFromCart(productId) {
+        this.cart = this.cart.filter(item => item.id !== productId);
+        this.saveCart();
+        this.updateCartCount();
+        return this.cart;
+    }
+
+    // Mettre à jour la quantité
+    updateQuantity(productId, newQuantity) {
+        const item = this.cart.find(item => item.id === productId);
+        if (item) {
+            item.quantity = newQuantity;
+            if (item.quantity <= 0) {
+                this.removeFromCart(productId);
+            } else {
+                this.saveCart();
+                this.updateCartCount();
+            }
+        }
+        return this.cart;
+    }
+
+    // Vider le panier
+    clearCart() {
+        this.cart = [];
+        this.saveCart();
+        this.updateCartCount();
+        return this.cart;
+    }
+
+    // Obtenir le total
+    getTotal() {
+        return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    }
+
+    // Obtenir le nombre d'articles
+    getItemCount() {
+        return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    // Sauvegarder dans localStorage
+    saveCart() {
+        localStorage.setItem('shopline_cart', JSON.stringify(this.cart));
+        
+        // Déclencher un événement personnalisé pour la synchronisation
+        window.dispatchEvent(new CustomEvent('cartUpdated', {
+            detail: { cart: this.cart }
+        }));
+    }
+
+    // Afficher une notification
+    showNotification(message) {
+        // Supprimer les notifications existantes
+        const oldNotifications = document.querySelectorAll('.cart-notification');
+        oldNotifications.forEach(notification => notification.remove());
+        
+        // Créer une nouvelle notification
+        const notification = document.createElement('div');
+        notification.className = 'cart-notification';
+        notification.innerHTML = `
+            <div style="position: fixed; top: 100px; right: 20px; background: #2ecc71; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 10000; animation: slideIn 0.3s ease;">
+                <i class="fas fa-check-circle"></i> ${message}
+                <br><a href="panier.html" style="color: white; text-decoration: underline; font-size: 0.9em; margin-top: 5px; display: inline-block;">Voir le panier</a>
+            </div>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Ajouter les styles d'animation s'ils n'existent pas
+        if (!document.querySelector('#notification-styles')) {
+            const style = document.createElement('style');
+            style.id = 'notification-styles';
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Supprimer la notification après 3 secondes
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+}
+
+// Créer une instance globale
+window.shoplineCart = new ShopLineCart();
+
+// Initialiser au chargement de chaque page
+document.addEventListener('DOMContentLoaded', () => {
+    window.shoplineCart.updateCartCount();
+});
+    </script>
+    <script src="js/main.js">
+    </script>
+</body>
+</html>

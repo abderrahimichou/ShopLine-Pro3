@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tous les Produits - ShopLine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== الأنماط العامة ===== */
+        .all-products-hero {
+            background: linear-gradient(135deg, #0A3D91 0%, #1A73E8 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .all-products-hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        /* ===== تصفية المنتجات ===== */
+        .filter-section {
+            background: #f8f9fa;
+            padding: 20px 20px; /* تقليل البادنج */
+            text-align: center;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: nowrap; /* منع التفاف الأزرار */
+            gap: 10px; /* تقليل المسافة */
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 0;
+        }
+        
+        .filter-btn {
+            padding: 12px 25px; /* تصغير قليلاً */
+            background: white;
+            border: 2px solid #0A3D91;
+            color: #0A3D91;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap; /* منع تفكك النص */
+            
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #0A3D91;
+            color: white;
+            transform: translateY(-2px); /* تأثير رفع خفيف */
+            box-shadow: 0 4px 8px rgba(10, 61, 145, 0.2);
+        }
+        
+        /* ===== قسم الفئات ===== */
+        .category-section {
+            padding: 60px 20px;
+            background: white;
+        }
+        
+        .category-title {
+            color: #0A3D91;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2em;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #0A3D91;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* ===== بطاقة المنتج ===== */
+        .product-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+            position: relative;
+        }
+        
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .product-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #0A3D91;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .product-details {
+            padding: 20px;
+        }
+        
+        .product-details h4 {
+            color: #0A3D91;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            min-height: 60px;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            min-height: 70px;
+        }
+        
+        .price {
+            color: #e63946;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin: 10px 0;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+        
+        .btn-add-cart {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #0A3D91;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+        
+        .btn-add-cart:hover {
+            background: #1A73E8;
+        }
+        
+        /* ===== العروض الترويجية ===== */
+        .promotions-section {
+            background: #f8f9fa;
+            padding: 80px 20px;
+        }
+        
+        .promotions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .promo-card {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.2);
+            transition: all 0.3s ease; /* إضافة انتقال */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promo-card:hover {
+            transform: translateY(-5px); /* حركة رفع عند التمرير */
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+        
+        .promo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .promo-card:hover::before {
+            left: 100%; /* تأثير ضوء متحرك */
+        }
+        
+        .promo-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .promo-card:hover h3 {
+            transform: scale(1.05); /* تكبير بسيط للعنوان */
+        }
+        
+        .promo-code {
+            background: white;
+            color: #ff6b6b;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 15px 0;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .promo-code:hover {
+            background: #ffeaea;
+            transform: scale(1.05); /* تكبير بسيط عند التمرير */
+            box-shadow: 0 4px 8px rgba(255, 107, 107, 0.2);
+        }
+        
+        /* ===== التجاوب مع الشاشات الصغيرة ===== */
+        @media (max-width: 768px) {
+            .all-products-hero h1 {
+                font-size: 2.2em;
+            }
+            
+            .category-title {
+                font-size: 1.8em;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start; /* محاذاة البداية للتمرير */
+                padding: 10px 5px;
+            }
+            
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-img {
+                height: 200px;
+            }
+            
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+        }
+        
+        /* أنيميشن للعروض الترويجية */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        .promo-card {
+            animation: pulse 2s infinite; /* حركة نبض خفيفة */
+        }
+        
+        .promo-card:nth-child(2) {
+            animation-delay: 0.5s; /* تأخير للبطاقة الثانية */
+        }
+        
+        .promo-card:nth-child(3) {
+            animation-delay: 1s; /* تأخير للبطاقة الثالثة */
+        }
+    </style>
+</head>
+<body>
+   <header>
+    <div class="logo">
+        <img src="logo_xsmall.png" alt="logo">
+        <h2>ShopLine</h2>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="services-promotions.html" style="color: #1A73E8;">Services & Promotions</a></li>
+            <li><a href="apropos.html">A Propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="avis.html">Avis</a></li>
+            <li><a href="panier.html" id="cart-link"><i class="fas fa-shopping-cart"></i> Panier (<span id="cart-count">0</span>)</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Tous Nos Produits Homme</h1>
+        <p>Découvrez notre collection complète de vêtements, chaussures et accessoires</p>
+        </div>
+        
+    </section>
+
+    <!-- قسم تصفية المنتجات -->
+    <section class="filter-section">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Tous les produits</button>
+            <button class="filter-btn" data-filter="vetements">Vêtements</button>
+            <button class="filter-btn" data-filter="chaussures">Chaussures</button>
+            <button class="filter-btn" data-filter="accessoires">Accessoires</button>
+        </div>
+    </section>
+
+    <!-- قسم الملابس -->
+    <section class="category-section" id="vetements-section">
+        <h2 class="category-title">Vêtements Homme</h2>
+        <div class="products-grid category-vetements">
+            <!-- 2 جاكيتات -->
+            <div class="product-item" data-category="vetements" data-id="1" data-name="Jacket Quere Premium" data-price="899" data-image="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://www.workingclassheroes.co.uk/images/products/O/Og/OgDtrtJktDphbrnBlk.jpg');">
+                    <span class="product-category">Vêtements</span>
+                </div>
+                <div class="product-details">
+                    <h4>Carhartt Detroit Jacket</h4>
+                    <p class="product-description">Carhartt Detroit Jacket, parfaite pour le travail et le quotidien</p>
+                    <div class="price">899 MAD <span class="old-price">1299 MAD</span></div>
+                    <button class="btn-add-cart" data-id="1">Ajouter au Panier</button>
+                </div>
+            </div>
+            
+            <div class="product-item" data-category="vetements" data-id="2" data-name="Jacket Carhartt Workwear" data-price="799" data-image="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=250&fit=crop');">
+                    <span class="product-category">Vêtements</span>
+                </div>
+                <div class="product-details">
+                    <h4>Jacket Quere Premium</h4>
+                    <p class="product-description">Jacket en cuir véritable, style urbain, idéale pour toutes les saisons</p>
+                    <div class="price">799 MAD</div>
+                    <button class="btn-add-cart" data-id="2">Ajouter au Panier</button>
+                </div>
+            </div>
+            
+            <!-- 2 بنطلونات -->
+            <div class="product-item" data-category="vetements" data-id="3" data-name="Pantalon Jeans Slim Fit" data-price="399" data-image="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=250&fit=crop');">
+                    <span class="product-category">Vêtements</span>
+                </div>
+                <div class="product-details">
+                    <h4>Pantalon Jeans Slim Fit</h4>
+                    <p class="product-description">Jeans délavé, coupe slim, confortable et stylé</p>
+                    <div class="price">399 MAD <span class="old-price">499 MAD</span></div>
+                    <button class="btn-add-cart" data-id="3">Ajouter au Panier</button>
+                </div>
+            </div>
+            
+            <div class="product-item" data-category="vetements" data-id="4" data-name="Pantalon Chino Classique" data-price="349" data-image="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://media.atlasformen.com/webmedia/1080by1242/e3/4a/2b/e34a2baf7522398c9e928288bb065e25.jpg?w=1200');">
+                    <span class="product-category">Vêtements</span>
+                </div>
+                <div class="product-details">
+                    <h4>Pantalon Chino Classique</h4>
+                    <p class="product-description">Pantalon chino en coton, coupe droite, couleur beige</p>
+                    <div class="price">349 MAD</div>
+                    <button class="btn-add-cart" data-id="4">Ajouter au Panier</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأحذية -->
+    <section class="category-section" id="chaussures-section" style="background: #f8f9fa;">
+        <h2 class="category-title">Chaussures Homme</h2>
+        <div class="products-grid category-chaussures">
+            <!-- 4 أحذية -->
+            <div class="product-item" data-category="chaussures" data-id="5" data-name="Chaussures en Cuir Classiques" data-price="699" data-image="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=250&fit=crop');">
+                    <span class="product-category">Chaussures</span>
+                </div>
+                <div class="product-details">
+                    <h4>Chaussures en Cuir Classiques</h4>
+                    <p class="product-description">Chaussures de ville en cuir véritable, semelle confortable, élégantes</p>
+                    <div class="price">699 MAD</div>
+                    <button class="btn-add-cart" data-id="5">Ajouter au Panier</button>
+                </div>
+            </div>
+            
+            <div class="product-item" data-category="chaussures" data-id="6" data-name="Baskets Sport Premium" data-price="499" data-image="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=250&fit=crop');">
+                    <span class="product-category">Chaussures</span>
+                </div>
+                <div class="product-details">
+                    <h4>Baskets Sport Premium</h4>
+                    <p class="product-description">Baskets confortables pour le sport et le quotidien, design moderne</p>
+                    <div class="price">499 MAD <span class="old-price">649 MAD</span></div>
+                    <button class="btn-add-cart" data-id="6">Ajouter au Panier</button>
+                </div>
+            </div>
+            
+            <div class="product-item" data-category="chaussures" data-id="7" data-name="Bottines en Cuir Marron" data-price="799" data-image="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400&h=250&fit=crop');">
+                    <span class="product-category">Chaussures</span>
+                </div>
+                <div class="product-details">
+                    <h4>Bottines en Cuir Marron</h4>
+                    <p class="product-description">Bottines élégantes en cuir marron, parfaites pour les occasions formelles</p>
+                    <div class="price">799 MAD <span class="old-price">999 MAD</span></div>
+                    <button class="btn-add-cart" data-id="7">Ajouter au Panier</button>
+                </div>
+            </div>
+            
+            <div class="product-item" data-category="chaussures" data-id="8" data-name="Sandales Été Confort" data-price="299" data-image="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1560343090-f0409e92791a?w=400&h=250&fit=crop');">
+                    <span class="product-category">Chaussures</span>
+                </div>
+                <div class="product-details">
+                    <h4>Sandales Été Confort</h4>
+                    <p class="product-description">Sandales légères et confortables pour l'été, semelle antidérapante</p>
+                    <div class="price">299 MAD</div>
+                    <button class="btn-add-cart" data-id="8">Ajouter au Panier</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإكسسوارات -->
+    <section class="category-section" id="accessoires-section">
+        <h2 class="category-title">Accessoires Homme</h2>
+        <div class="products-grid category-accessoires">
+            <!-- 4 إكسسوارات -->
+            <div class="product-item" data-category="accessoires" data-id="9" data-name="Montre Magana Classique" data-price="1299" data-image="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://revolutionwatch.com/wp-content/uploads/2022/03/48-Rolex-Daytona-116508-Yellow-Gold-Green-Dial.jpg');">
+                    <span class="product-category">Accessoires</span>
+                </div>
+                <div class="product-details">
+                    <h4>Rolex Daytona</h4>
+                    <p class="product-description">Montre bracelet cuir, mouvement automatique, élégante et précise</p>
+                    <div class="price">1299 MAD</div>
+                    <button class="btn-add-cart" data-id="9">Ajouter au Panier</button>
+                </div>
+            </div>
+            
+            <div class="product-item" data-category="accessoires" data-id="10" data-name="Chkara en Cuir" data-price="199" data-image="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=250&fit=crop');">
+                    <span class="product-category">Accessoires</span>
+                </div>
+                <div class="product-details">
+                    <h4>Sac à dos</h4>
+                    <p class="product-description">Ceinture cuir véritable, boucle argentée, durable et stylée</p>
+                    <div class="price">199 MAD <span class="old-price">299 MAD</span></div>
+                    <button class="btn-add-cart" data-id="10">Ajouter au Panier</button>
+                </div>
+            </div>
+            
+            <div class="product-item" data-category="accessoires" data-id="11" data-name="Parfum Homme Élégant" data-price="599" data-image="https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=250&fit=crop">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=250&fit=crop');">
+                    <span class="product-category">Accessoires</span>
+                </div>
+                <div class="product-details">
+                    <h4>Parfum Homme Élégant</h4>
+                    <p class="product-description">Parfum boisée et fraîche, flacon 100ml, longue tenue</p>
+                    <div class="price">599 MAD</div>
+                    <button class="btn-add-cart" data-id="11">Ajouter au Panier</button>
+                </div>
+            </div>
+            
+            <div class="product-item" data-category="accessoires" data-id="12" data-name="Ndade Sac à Dos Cuir" data-price="449" data-image="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=250&fit=crop&crop=entropy&cs=tinysrgb">
+                <div class="product-img" style="background-image: url('https://images2.ray-ban.com/cdn-record-files-pi/686f5eb4-794d-4433-aeaf-b20600365a3c/d0014a16-0e52-43de-b54e-b20600365d2b/0RB4459D__623019__P21__shad__qt.png?impolicy=RB_RB_FBShare');">
+                    <span class="product-category">Accessoires</span>
+                </div>
+                <div class="product-details">
+                    <h4>lunette de soleil</h4>
+                    <p class="product-description">Sac à dos en cuir, compartiments multiples, parfait pour le travail</p>
+                    <div class="price">449 MAD</div>
+                    <button class="btn-add-cart" data-id="12">Ajouter au Panier</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العروض الترويجية -->
+    <section class="promotions-section">
+        <h2 class="category-title" style="color: #ff6b6b;">Promotions Spéciales</h2>
+        <div class="promotions-grid">
+            <div class="promo-card">
+                <h3>-30%</h3>
+                <p>Sur les jackets Quere et Carhartt</p>
+                <div class="promo-code" onclick="copyCode('JACKET30')">CODE: JACKET30</div>
+                <p>Valable jusqu'au 31/12/2025</p>
+            </div>
+            
+            <div class="promo-card">
+                <h3>-20%</h3>
+                <p>Sur les chaussures en cuir</p>
+                <div class="promo-code" onclick="copyCode('CHAUSSURES20')">CODE: CHAUSSURES20</div>
+                <p>Offre limitée aux 100 premiers</p>
+            </div>
+            
+            <div class="promo-card">
+                <h3>Livraison Gratuite</h3>
+                <p>Pour toute commande > 500 MAD</p>
+                <div class="promo-code" onclick="copyCode('LIVRAISON25')">CODE: LIVRAISON25</div>
+                <p>Sans minimum de produits</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer"><p>&copy; 2025 ShopLine Homme</p></footer>
+
+    <script>
+        // ===== نظام السلة =====
+        let cart = JSON.parse(localStorage.getItem('shopline_cart')) || [];
+        
+        // تحديث عداد السلة
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+        }
+        
+        // إضافة منتج للسلة
+        function addToCart(productId, productName, price, image) {
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            // حفظ في localStorage
+            localStorage.setItem('shopline_cart', JSON.stringify(cart));
+            
+            // تحديث العداد
+            updateCartCount();
+            
+            // عرض رسالة تأكيد
+            showNotification(`${productName} ajouté au panier !`);
+        }
+        
+        // عرض إشعار
+        function showNotification(message) {
+            // إزالة الإشعار السابق إذا كان موجوداً
+            const oldNotification = document.querySelector('.cart-notification');
+            if (oldNotification) oldNotification.remove();
+            
+            // إنشاء إشعار جديد
+            const notification = document.createElement('div');
+            notification.className = 'cart-notification';
+            notification.innerHTML = `
+                <div style="position: fixed; top: 100px; right: 20px; background: #2ecc71; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 10000; animation: slideIn 0.3s ease;">
+                    <i class="fas fa-check-circle"></i> ${message}
+                    <br><a href="panier.html" style="color: white; text-decoration: underline; font-size: 0.9em; margin-top: 5px; display: inline-block;">Voir le panier</a>
+                </div>
+            `;
+            
+            // إضافة الإشعار للصفحة
+            document.body.appendChild(notification);
+            
+            // إزالة الإشعار بعد 3 ثواني
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+            
+            // إضافة أنيميشن للـ CSS
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // ===== وظيفة تصفية المنتجات =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث عداد السلة عند تحميل الصفحة
+            updateCartCount();
+            
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productItems = document.querySelectorAll('.product-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // عرض/إخفاء المنتجات حسب التصفية
+                    productItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        
+                        if (filterValue === 'all' || category === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                    
+                    // عرض/إخفاء أقسام الفئات
+                    const sections = ['vetements-section', 'chaussures-section', 'accessoires-section'];
+                    
+                    sections.forEach(sectionId => {
+                        const section = document.getElementById(sectionId);
+                        const sectionCategory = sectionId.replace('-section', '');
+                        
+                        if (filterValue === 'all' || sectionCategory === filterValue) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // ===== تفعيل أزرار إضافة للسلة =====
+            document.querySelectorAll('.btn-add-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    const productItem = this.closest('.product-item');
+                    const productName = productItem.getAttribute('data-name');
+                    const productPrice = parseFloat(productItem.getAttribute('data-price'));
+                    const productImage = productItem.getAttribute('data-image');
+                    
+                    // إضافة للسلة
+                    addToCart(productId, productName, productPrice, productImage);
+                    
+                    // تأثير على الزر
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i> Ajouté';
+                    this.style.background = '#2ecc71';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.background = '';
+                    }, 1500);
+                });
+            });
+        });
+        
+        // ===== نسخ الكود الترويجي =====
+        function copyCode(code) {
+            navigator.clipboard.writeText(code)
+                .then(() => {
+                    alert(`Code "${code}" copié dans le presse-papier !`);
+                })
+                .catch(err => {
+                    console.error('Erreur de copie: ', err);
+                });
+        }
+        
+        // ===== التمرير السلس للأقسام =====
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        // ===== وظيفة تصفية المنتجات =====
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mettre à jour le compteur (déjà fait par shopline-cart.js)
+        
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productItems = document.querySelectorAll('.product-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // إزالة النشاط من جميع الأزرار
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // إضافة النشاط للزر المحدد
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                // عرض/إخفاء المنتجات حسب التصفية
+                productItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    
+                    if (filterValue === 'all' || category === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // عرض/إخفاء أقسام الفئات
+                const sections = ['vetements-section', 'chaussures-section', 'accessoires-section'];
+                
+                sections.forEach(sectionId => {
+                    const section = document.getElementById(sectionId);
+                    const sectionCategory = sectionId.replace('-section', '');
+                    
+                    if (filterValue === 'all' || sectionCategory === filterValue) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // ===== تفعيل أزرار إضافة للسلة =====
+        document.querySelectorAll('.btn-add-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-id');
+                const productItem = this.closest('.product-item');
+                const productName = productItem.getAttribute('data-name');
+                const productPrice = parseFloat(productItem.getAttribute('data-price'));
+                const productImage = productItem.getAttribute('data-image');
+                
+                // Utiliser le système de panier global
+                window.shoplineCart.addToCart(productId, productName, productPrice, productImage);
+                
+                // تأثير على الزر
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Ajouté';
+                this.style.background = '#2ecc71';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = '';
+                }, 1500);
+            });
+        });
+    });
+    
+    // ===== نسخ الكود الترويجي =====
+    function copyCode(code) {
+        navigator.clipboard.writeText(code)
+            .then(() => {
+                alert(`Code "${code}" copié dans le presse-papier !`);
+            })
+            .catch(err => {
+                console.error('Erreur de copie: ', err);
+            });
+    }
+    
+    // ===== التمرير السلس للأقسام =====
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId !== '#') {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+    </script>
+    
+    <!-- إضافة FontAwesome للأيقونات -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

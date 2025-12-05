@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Shop Line</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== GLOBAL ===== */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #2d3748;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* ===== FAQ ===== */
+        #faq {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        #faq h2 {
+            text-align: center;
+            color: #2c3e50; /* ← تغيير: أزرق داكن بدلاً من بنفسجي */
+            font-size: 1.8em;
+            margin-bottom: 40px;
+        }
+
+        .faq-category {
+            margin-bottom: 50px;
+        }
+
+        .faq-category h3 {
+            color: #2c3e50; /* ← تغيير: أزرق داكن بدلاً من بنفسجي */
+            border-bottom: 2px solid #2c3e50; /* ← تغيير: أزرق داكن */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px;
+            background: #fff;
+            color: #333;
+            border: none;
+            font-size: 16px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+
+        .faq-question span {
+            font-weight: bold;
+            transition: transform 0.3s;
+            color: #2c3e50; /* ← تغيير: أزرق داكن بدلاً من بنفسجي */
+            font-size: 1.2em;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            background: #fafafa;
+            font-size: 15px;
+            line-height: 1.6;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* ===== Search Bar ===== */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #3498db; /* ← تغيير: أزرق بدلاً من بنفسجي */
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.2); /* ← تغيير: ظل أزرق */
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3498db; /* ← تغيير: أزرق بدلاً من بنفسجي */
+            font-size: 1.2em;
+        }
+
+        /* ===== Contact CTA ===== */
+        .contact-cta {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 60px auto;
+            max-width: 700px;
+        }
+
+        .contact-cta h3 {
+            color: #2c3e50; /* ← تغيير: أزرق داكن */
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #3498db; /* ← تغيير: أزرق بدلاً من بنفسجي */
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #2980b9; /* ← تغيير: أزرق داكن */
+            transform: translateY(-2px);
+        }
+
+        /* ===== Back to top ===== */
+        #topBtn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 10px 12px;
+            background-color: #3498db; /* ← تغيير: أزرق بدلاً من بنفسجي */
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+            transition: 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 45px; /* ← حجم أصغر */
+            height: 45px; /* ← حجم أصغر */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #topBtn:hover {
+            background-color: #2980b9; /* ← تغيير: أزرق داكن عند التمرير */
+            transform: translateY(-2px);
+        }
+
+    
+
+        /* ===== RESPONSIVE ===== */
+        @media screen and (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            #faq {
+                width: 90%;
+                margin: 40px auto;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+   <header>
+    <div class="logo">
+        <img src="logo_xsmall.png" alt="logo">
+        <h2>ShopLine</h2>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="services-promotions.html">Services & Promotions</a></li>
+            <li><a href="apropos.html">A Propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="avis.html">Avis</a></li>
+            <li><a href="panier.html" id="cart-link"><i class="fas fa-shopping-cart"></i> Panier (<span id="cart-count">0</span>)</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Foire Aux Questions</h1>
+            <p>Trouvez rapidement les réponses à vos questions</p>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Rechercher dans la FAQ...">
+            <div class="search-icon">🔍</div>
+        </div>
+
+        <h2>Questions Fréquentes</h2>
+
+        <div class="faq-category">
+            <h3>Commandes et Livraison</h3>
+            
+            <div class="faq-item">
+                <button class="faq-question">Comment passer une commande ? <span>+</span></button>
+                <div class="faq-answer">
+                    <p>Pour passer une commande :</p>
+                    <ol>
+                        <li>Ajoutez les produits souhaités à votre panier</li>
+                        <li>Cliquez sur l'icône du panier</li>
+                        <li>Remplissez vos informations de livraison</li>
+                        <li>Choisissez votre mode de paiement</li>
+                        <li>Confirmez votre commande</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Quels sont les délais de livraison ? <span>+</span></button>
+                <div class="faq-answer">
+                    <p>Les délais de livraison varient selon votre localisation :</p>
+                    <ul>
+                        <li><strong>Casablanca :</strong> 24-48 heures</li>
+                        <li><strong>Autres villes :</strong> 2-5 jours ouvrables</li>
+                        <li><strong>Zones rurales :</strong> 5-7 jours ouvrables</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Comment suivre ma commande ? <span>+</span></button>
+                <div class="faq-answer">
+                    <p>Vous recevrez un numéro de suivi par email dès que votre commande sera expédiée. Vous pourrez suivre l'état de votre livraison en temps réel sur notre site web ou via l'application du transporteur.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-category">
+            <h3>Paiement</h3>
+
+            <div class="faq-item">
+                <button class="faq-question">Quels modes de paiement acceptez-vous ? <span>+</span></button>
+                <div class="faq-answer">
+                    <p>Nous acceptons les modes de paiement suivants :</p>
+                    <ul>
+                        <li>Carte bancaire (Visa, MasterCard)</li>
+                        <li>PayPal</li>
+                        <li>Paiement à la livraison</li>
+                        <li>Virement bancaire</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Est-ce que mes informations de paiement sont sécurisées ? <span>+</span></button>
+                <div class="faq-answer">
+                    <p>Oui, absolument. Toutes les transactions sont cryptées avec la technologie SSL. Nous ne stockons jamais vos informations de carte bancaire sur nos serveurs.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-category">
+            <h3>Retours et Remboursements</h3>
+
+            <div class="faq-item">
+                <button class="faq-question">Quelle est votre politique de retour ? <span>+</span></button>
+                <div class="faq-answer">
+                    <p>Vous avez 30 jours pour retourner un article non utilisé, dans son emballage d'origine. Les frais de retour sont à votre charge, sauf en cas d'erreur de notre part.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Combien de temps pour recevoir mon remboursement ? <span>+</span></button>
+                <div class="faq-answer">
+                    <p>Une fois que nous avons reçu et inspecté l'article retourné, le remboursement est traité sous 5 à 10 jours ouvrables. Le délai d'apparition sur votre compte dépend de votre banque.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-cta">
+            <h3>Vous ne trouvez pas la réponse à votre question ?</h3>
+            <p>Notre équipe de support est là pour vous aider</p>
+            <a href="contact.html" class="cta-button">Contactez-Nous</a>
+        </div>
+    </section>
+
+    <button id="topBtn" title="Retour en haut">↑</button>
+
+    <footer id="footer"><p>&copy; 2025 ShopLine Homme</p></footer>
+
+    <script>
+        // ===== FAQ Toggle + Icon =====
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const ans = btn.nextElementSibling;
+                ans.classList.toggle('active');
+                const icon = btn.querySelector('span');
+                icon.textContent = ans.classList.contains('active') ? '−' : '+';
+            });
+        });
+
+        // ===== Search Functionality =====
+        const searchInput = document.querySelector('.search-input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // ===== Back to top button =====
+        const topBtn = document.getElementById('topBtn');
+        window.onscroll = function () {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                topBtn.style.display = "block";
+            } else { 
+                topBtn.style.display = "none"; 
+            }
+        };
+
+        topBtn.addEventListener('click', () => { 
+            window.scrollTo({ top: 0, behavior: 'smooth' }); 
+        });
+        // js/shopline-cart.js - Système de panier pour toutes les pages
+
+class ShopLineCart {
+    constructor() {
+        this.loadCart();
+        this.init();
+    }
+
+    // Charger le panier depuis localStorage
+    loadCart() {
+        const savedCart = localStorage.getItem('shopline_cart');
+        this.cart = savedCart ? JSON.parse(savedCart) : [];
+    }
+
+    // Initialiser
+    init() {
+        // Mettre à jour le compteur immédiatement
+        this.updateCartCount();
+        
+        // Écouter les changements depuis d'autres onglets/fenêtres
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'shopline_cart') {
+                this.loadCart();
+                this.updateCartCount();
+            }
+        });
+    }
+
+    // Mettre à jour le compteur sur toutes les pages
+    updateCartCount() {
+        const totalItems = this.cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        // Mettre à jour tous les éléments avec l'ID cart-count
+        const cartCountElements = document.querySelectorAll('#cart-count');
+        cartCountElements.forEach(element => {
+            element.textContent = totalItems;
+        });
+        
+        // Mettre à jour aussi les éléments avec la classe cart-count
+        const cartCountClassElements = document.querySelectorAll('.cart-count');
+        cartCountClassElements.forEach(element => {
+            element.textContent = totalItems;
+        });
+        
+        return totalItems;
+    }
+
+    // Ajouter un produit au panier
+    addToCart(productId, productName, price, image) {
+        const existingItem = this.cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            this.cart.push({
+                id: productId,
+                name: productName,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+        }
+        
+        this.saveCart();
+        this.updateCartCount();
+        
+        // Afficher une notification
+        this.showNotification(`${productName} ajouté au panier !`);
+        
+        return this.cart;
+    }
+
+    // Enlever un produit
+    removeFromCart(productId) {
+        this.cart = this.cart.filter(item => item.id !== productId);
+        this.saveCart();
+        this.updateCartCount();
+        return this.cart;
+    }
+
+    // Mettre à jour la quantité
+    updateQuantity(productId, newQuantity) {
+        const item = this.cart.find(item => item.id === productId);
+        if (item) {
+            item.quantity = newQuantity;
+            if (item.quantity <= 0) {
+                this.removeFromCart(productId);
+            } else {
+                this.saveCart();
+                this.updateCartCount();
+            }
+        }
+        return this.cart;
+    }
+
+    // Vider le panier
+    clearCart() {
+        this.cart = [];
+        this.saveCart();
+        this.updateCartCount();
+        return this.cart;
+    }
+
+    // Obtenir le total
+    getTotal() {
+        return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    }
+
+    // Obtenir le nombre d'articles
+    getItemCount() {
+        return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    // Sauvegarder dans localStorage
+    saveCart() {
+        localStorage.setItem('shopline_cart', JSON.stringify(this.cart));
+        
+        // Déclencher un événement personnalisé pour la synchronisation
+        window.dispatchEvent(new CustomEvent('cartUpdated', {
+            detail: { cart: this.cart }
+        }));
+    }
+
+    // Afficher une notification
+    showNotification(message) {
+        // Supprimer les notifications existantes
+        const oldNotifications = document.querySelectorAll('.cart-notification');
+        oldNotifications.forEach(notification => notification.remove());
+        
+        // Créer une nouvelle notification
+        const notification = document.createElement('div');
+        notification.className = 'cart-notification';
+        notification.innerHTML = `
+            <div style="position: fixed; top: 100px; right: 20px; background: #2ecc71; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 10000; animation: slideIn 0.3s ease;">
+                <i class="fas fa-check-circle"></i> ${message}
+                <br><a href="panier.html" style="color: white; text-decoration: underline; font-size: 0.9em; margin-top: 5px; display: inline-block;">Voir le panier</a>
+            </div>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Ajouter les styles d'animation s'ils n'existent pas
+        if (!document.querySelector('#notification-styles')) {
+            const style = document.createElement('style');
+            style.id = 'notification-styles';
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Supprimer la notification après 3 secondes
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+}
+
+// Créer une instance globale
+window.shoplineCart = new ShopLineCart();
+
+// Initialiser au chargement de chaque page
+document.addEventListener('DOMContentLoaded', () => {
+    window.shoplineCart.updateCartCount();
+});
+    </script>
+
+</body>
+
+</html>
